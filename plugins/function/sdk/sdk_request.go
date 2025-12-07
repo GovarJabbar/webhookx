@@ -27,6 +27,14 @@ func (sdk *RequestSDK) GetPath() string {
 	return sdk.opts.Context.HTTPRequest.R.URL.Path
 }
 
+func (sdk *RequestSDK) GetURL() string {
+	return sdk.opts.Context.HTTPRequest.R.URL.String()
+}
+
+func (sdk *RequestSDK) GetQuery() string {
+	return sdk.opts.Context.HTTPRequest.R.URL.RawQuery
+}
+
 func (sdk *RequestSDK) GetHeaders() map[string]string {
 	return utils.HeaderMap(sdk.opts.Context.HTTPRequest.R.Header)
 }

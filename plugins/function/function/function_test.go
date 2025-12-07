@@ -203,6 +203,54 @@ var _ = Describe("JavaScript", Ordered, func() {
 				assert.Equal(GinkgoT(), "new body", result.ReturnValue)
 				assert.Equal(GinkgoT(), "new body", string(req.Body))
 			})
+
+			It("getURL", func() {
+				script := `function handle() {
+					return webhookx.request.getURL()
+                }`
+				function := NewJavaScript(script)
+				result, err := function.Execute(&sdk.ExecutionContext{
+					HTTPRequest: &sdk.HTTPRequest{
+						R: &http.Request{
+							URL: utils.Must(url.Parse("https://example.com/meta?hub.mode=subscribe&hub.challenge=123")),
+						},
+					},
+				})
+				assert.Nil(GinkgoT(), err)
+				assert.Equal(GinkgoT(), "https://example.com/meta?hub.mode=subscribe&hub.challenge=123", result.ReturnValue)
+			})
+
+			It("getQuery", func() {
+				script := `function handle() {
+					return webhookx.request.getQuery()
+                }`
+				function := NewJavaScript(script)
+				result, err := function.Execute(&sdk.ExecutionContext{
+					HTTPRequest: &sdk.HTTPRequest{
+						R: &http.Request{
+							URL: utils.Must(url.Parse("https://example.com/meta?hub.mode=subscribe&hub.challenge=123")),
+						},
+					},
+				})
+				assert.Nil(GinkgoT(), err)
+				assert.Equal(GinkgoT(), "hub.mode=subscribe&hub.challenge=123", result.ReturnValue)
+			})
+
+			It("getQuery empty", func() {
+				script := `function handle() {
+					return webhookx.request.getQuery()
+                }`
+				function := NewJavaScript(script)
+				result, err := function.Execute(&sdk.ExecutionContext{
+					HTTPRequest: &sdk.HTTPRequest{
+						R: &http.Request{
+							URL: utils.Must(url.Parse("https://example.com/meta")),
+						},
+					},
+				})
+				assert.Nil(GinkgoT(), err)
+				assert.Equal(GinkgoT(), "", result.ReturnValue)
+			})
 		})
 
 		Context("response", func() {
