@@ -2,8 +2,8 @@ FROM golang:1.25.4 AS build-env
 
 WORKDIR /go/src/webhookx-io/webhookx
 
-COPY go.mod /go/src/webhookx-io/webhookx
-COPY go.sum /go/src/webhookx-io/webhookx
+COPY go.mod go.sum ./
+COPY api/license ./api/license
 RUN go mod download
 
 COPY . .
